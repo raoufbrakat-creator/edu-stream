@@ -4484,7 +4484,10 @@ function edSubmissionId(examId, code){
   <div class="dash-card">
     <div class="dash-header">
       <div class="dash-top">
-        <div class="dash-avatar"><img data-logo src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="شعار العربي ببساطة"></div>
+        <button type="button" class="dash-avatar-btn" id="dashAvatarBtn" onclick="pvOpenAvatarPicker()" aria-label="اختار أيقونتك" title="اختار أيقونتك">
+          <span class="dash-avatar" id="dashAvatar"><img data-logo src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="شعار العربي ببساطة"><span class="dash-avatar-emoji" id="dashAvatarEmoji" aria-hidden="true"></span></span>
+          <span class="dash-avatar-badge" aria-hidden="true">✎</span>
+        </button>
         <button class="dash-out" type="button" onclick="studentLogout()" style="display:inline-flex;align-items:center;gap:6px">خروج <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg></button>
       </div>
       <div class="dash-hello">أهلاً بيك</div>
@@ -6306,7 +6309,7 @@ function renderStudentsTable(students) {
     return `<div class="student-card">
       <div class="student-card-top">
         <div style="display:flex;align-items:flex-start;gap:8px">
-          <input type="checkbox" ${checked} onchange="toggleStudentSelection('${s.code}')" style="width:18px;height:18px;margin-top:10px;flex-shrink:0;accent-color:var(--navy)"><div class="s-av">${escHtml((s.name||'?').trim().charAt(0))}</div>
+          <input type="checkbox" ${checked} onchange="toggleStudentSelection('${s.code}')" style="width:18px;height:18px;margin-top:10px;flex-shrink:0;accent-color:var(--navy)"><div class="s-av${(typeof pvAvatarOf==='function'&&pvAvatarOf(s))?' s-av-emoji':''}"${(typeof pvAvatarOf==='function'&&pvAvatarOf(s))?' data-chosen="1"':''}>${(typeof pvAvatarOf==='function'&&pvAvatarOf(s))?escHtml(pvAvatarOf(s)):escHtml((s.name||'?').trim().charAt(0))}</div>
           <div>
             <div class="student-card-name">${escHtml(s.name || '—')}</div>
             <div class="student-card-meta">${s.grade ? '<span class="sc-grade">'+gradeLabel(s.grade)+'</span>' : ''}<span class="sc-sub">${s.gender==='female'?'أنثى':(s.gender==='male'?'ذكر':'النوع غير محدد')}${s.track ? ' · '+s.track : ''}</span></div>
@@ -6372,7 +6375,7 @@ function showLoginCodeModal(code,name,loginCode){
   let m=document.getElementById('studentLoginCodeModal');
   if(!m){
     m=document.createElement('div');m.id='studentLoginCodeModal';m.className='modal';
-    m.innerHTML='<div class="mbox" style="max-width:390px;text-align:center"><div class="micon">🔑</div><p class="mtitle" style="color:var(--navy)">كود دخول الطالب</p><p id="rbCodeWho" style="font-size:.8rem;color:var(--muted)"></p><div id="rbCodeValue" style="font-size:1.65rem;font-weight:800;letter-spacing:1.5px;background:var(--cream2);border:1px dashed var(--bdr);border-radius:12px;padding:14px;margin:10px 0;direction:ltr;user-select:all"></div><p style="font-size:.77rem;line-height:1.8;color:#92400e">بيظهر مرة واحدة بس. انسخ الكود وابعته للطالب على الخاص في رسالة عادية، بالحروف الكبيرة والصغيرة زي ما هي. أي حد معاه الكود يقدر يدخل بحسابه.</p><div class="mbtns"><button class="mbtnm navy" id="rbCodeCopy">نسخ كود الدخول</button><button class="mbtnm gray" id="rbCodeClose">إغلاق</button></div></div>';
+    m.innerHTML='<div class="mbox" style="max-width:390px;text-align:center"><div class="micon">🔑</div><p class="mtitle" style="color:var(--navy)">كود دخول الطالب</p><p id="rbCodeWho" style="font-size:.8rem;color:var(--muted)"></p><div id="rbCodeValue" style="font-size:1.65rem;font-weight:800;letter-spacing:1.5px;background:var(--cream2);border:1px dashed var(--bdr);border-radius:12px;padding:14px;margin:10px 0;direction:ltr;user-select:all"></div><p style="font-size:.77rem;line-height:1.8;color:#92400e">بيظهر مرة واحدة بس. رسالة الترحيب وكود الدخول بيتبعتوا في رسالتين منفصلتين، بالحروف الكبيرة والصغيرة زي ما هي. أي حد معاه الكود يقدر يدخل بحسابه.</p><div class="mbtns"><button class="mbtnm navy" id="rbCodeCopy">نسخ كود الدخول</button><button class="mbtnm gray" id="rbCodeClose">إغلاق</button></div><div id="rbCodeSendRow" style="display:none;margin-top:10px"><button class="mbtnm" type="button" id="rbCodeWelcome" style="width:100%;background:#e8f7ef;color:#128c4a;border:1px solid #b9e6cf;margin-bottom:8px">ابعت رسالة الترحيب واتساب</button><button class="mbtnm green" type="button" id="rbCodeWa" style="width:100%">ابعت كود الدخول واتساب (رسالة لوحده)</button></div></div>';
     document.body.appendChild(m);
   }
   document.getElementById('rbCodeWho').textContent=name+' · معرّف الطالب: '+code;
@@ -6385,7 +6388,19 @@ function showLoginCodeModal(code,name,loginCode){
       copy.textContent='اتنسخ الكود';
     }catch(e){copy.textContent='اضغط مطولًا على الكود لنسخه';}
   };
-  const clear=()=>{document.getElementById('rbCodeValue').textContent='';copy.onclick=null;closeModal('studentLoginCodeModal');};
+  const sendRow=document.getElementById('rbCodeSendRow');
+  const waBtn=document.getElementById('rbCodeWa');
+  const welBtn=document.getElementById('rbCodeWelcome');
+  const stWa=pickStudentProfile(code);
+  if(stWa.phone && String(stWa.phone).trim()){
+    sendRow.style.display='';
+    welBtn.onclick=()=>sendWelcomeWhatsApp(name, stWa.phone);
+    waBtn.onclick=()=>{
+      const msg='كود دخولك السري على منصة العربي ببساطة 🔑\n\n'+loginCode+'\n\nانسخه زي ما هو بالحروف الكبيرة والصغيرة، وما تبعتوش لحد تاني.\n🔗 https://raoufbrakat-creator.github.io/edu-stream/\n\n👨‍🏫 الأستاذ رؤوف بركات';
+      window.open('https://wa.me/'+waPhone(stWa.phone)+'?text='+encodeURIComponent(msg),'_blank');
+    };
+  } else { sendRow.style.display='none'; waBtn.onclick=null; welBtn.onclick=null; }
+  const clear=()=>{document.getElementById('rbCodeValue').textContent='';copy.onclick=null;waBtn.onclick=null;welBtn.onclick=null;closeModal('studentLoginCodeModal');};
   document.getElementById('rbCodeClose').onclick=clear;
   m.onclick=e=>{if(e.target===m)clear();};
   showModal('studentLoginCodeModal');
@@ -11074,6 +11089,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!root) return;
     root.querySelectorAll('.student-card').forEach(function(card){
       if (card.querySelector('.pv-avatar')) return;
+      if (card.querySelector('[data-chosen]')) return;
       var top = card.querySelector('.student-card-top');
       if (!top) return;
       var nameEl = card.querySelector('.student-card-name');
@@ -11204,6 +11220,161 @@ async function pvRejectReg(id){
   }catch(e){alert('تعذّر رفض الطلب: '+e.message)}
 }
 </script>
+
+<style id="pv-soft-light">
+/* ===== إضاءة أهدى: تقليل الوهج الأبيض على كل الشاشات ===== */
+:root{--white:#f5f7fa;--cream:#f0ede5;--cream2:#e7e1d3;--bdr:#d7d0bb;--text:#20263a}
+body{background:#e9ecf1;color:#20263a}
+#platformScreen{background:#e8ecf2!important}
+#studentDashboard{background:#e9edf5!important}
+#confirmationScreen{background:#e8ecf2!important}
+#teacherDashboard{background:#e9edf5!important}
+#studentDashboard .dash-header{background:linear-gradient(180deg,#e3ebf7,#d9e5f6)}
+#studentDashboard .dash-avatar{background:#eaf0fa}
+.wcard,.dash-card{background:#f7f8fb}
+.wfooter{background:linear-gradient(to bottom,#f0ede5,#e7e1d3)}
+.finput,.ls-field,.tinput,.tselect{background:#f6f7fa}
+.tab-row{background:#e4dfd1}
+.tab-btn.active,.tseg button.active{background:#f7f8fb}
+.teacher-nav,.snav,.tmore-box,#teacherDashboard .teacher-topbar,#teacherDashboard .panel,#teacherDashboard .stat-card,#teacherDashboard .student-card,#teacherDashboard .tbtn-logout,#examsList .exam-card,#examsList .exam-chip,.eg-card,.dash-empty,#studentDashboard .perf-stat,#studentPerformanceSummary.perf-summary,.dash-out,.ls-helpbtn,.eg-qb,.eg-mode,.sec-review-btn,.nav-mid,.nav-close,.eg-zero,.eg-zero-all,.perf-weak,.ec-retry,.ec-skel,.pv-avbox,.modal .mbox{background-color:#f6f7fa!important}
+.exam-nav-fixed{background:rgba(246,247,250,.97)}
+.dash-avatar-btn{position:relative;border:0;background:none;padding:0;cursor:pointer;flex:none;display:block;-webkit-tap-highlight-color:transparent}
+.dash-avatar{position:relative;display:block}
+.dash-avatar-emoji{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:27px;line-height:1;background:#eaf0fa}
+.dash-avatar.has-emoji img{display:none}
+.dash-avatar.has-emoji .dash-avatar-emoji{display:flex}
+.dash-avatar-badge{position:absolute;inset-inline-end:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:#fff;border:1px solid #dbe8ff;display:grid;place-items:center;font-size:11px;color:#2f6bff;box-shadow:0 2px 6px rgba(15,31,61,.18)}
+.s-av-emoji{background:#eaf0fa;font-size:1.2rem;line-height:1}
+.pv-avmodal{position:fixed;inset:0;z-index:100050;background:rgba(15,31,61,.45);display:none;align-items:center;justify-content:center;padding:18px}
+.pv-avmodal.open{display:flex}
+.pv-avbox{background:#f7f8fb;border-radius:24px;padding:20px 18px 12px;width:100%;max-width:360px;box-shadow:0 24px 60px rgba(15,31,61,.35);text-align:center;animation:slideUp .3s ease}
+.pv-avtitle{font-size:1.05rem;font-weight:900;color:var(--navy)}
+.pv-avsub{font-size:.78rem;color:var(--muted);margin:4px 0 14px}
+.pv-avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pv-avpick{aspect-ratio:1;border-radius:18px;border:2px solid #e1e7f1;background:#fdfdff;font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s,border-color .15s,box-shadow .15s}
+.pv-avpick:hover{transform:translateY(-2px)}
+.pv-avpick.on{border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.18);background:#e9f0fe}
+.pv-avmsg{min-height:18px;font-size:.75rem;font-weight:700;color:#2f6bff;margin-top:10px}
+.pv-avskip{border:0;background:none;color:var(--muted);font:700 .8rem 'Cairo',sans-serif;padding:8px 10px;cursor:pointer;margin-top:2px}
+.pv-avtoast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:#0f1f3d;color:#fff;border-radius:14px;padding:10px 18px;font:700 .8rem 'Cairo',sans-serif;z-index:100060;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+.pv-avtoast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<script>
+/* ================= أيقونة الطالب: هو اللي يختارها ================= */
+(function(){
+  var AVATARS = ['🦁','🐼','🦊','🐨','🐯','🐸','🦉','🐧','🦄','🐬','🌟','🚀'];
+  function valid(v){ return (typeof v === 'string' && AVATARS.indexOf(v) >= 0) ? v : ''; }
+  window.pvAvatarOf = function(s){ return s ? valid(s.avatar) : ''; };
+  function lsKey(code){ return 'eduStreamAvatar_' + code; }
+  window.pvChosenAvatar = function(){
+    if (!currentStudent) return '';
+    var a = valid(currentStudent.avatar);
+    if (a) return a;
+    try { return valid(localStorage.getItem(lsKey(currentStudent.code))); } catch(e){ return ''; }
+  };
+  function paint(){
+    var box = document.getElementById('dashAvatar'), emo = document.getElementById('dashAvatarEmoji');
+    if (!box || !emo) return;
+    var a = window.pvChosenAvatar();
+    if (a) { box.classList.add('has-emoji'); emo.textContent = a; }
+    else { box.classList.remove('has-emoji'); emo.textContent = ''; }
+  }
+  window.pvRenderStudentAvatar = paint;
+
+  var toastT = null;
+  function toast(t){
+    var el = document.getElementById('pvAvToast');
+    if (!el){ el = document.createElement('div'); el.id = 'pvAvToast'; el.className = 'pv-avtoast'; document.body.appendChild(el); }
+    el.textContent = t; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function(){ el.classList.remove('show'); }, 2400);
+  }
+
+  var modal = null, busy = false;
+  function close(){ if (modal) modal.classList.remove('open'); }
+  function build(){
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.className = 'pv-avmodal';
+    modal.id = 'pvAvatarModal';
+    modal.innerHTML = '<div class="pv-avbox" role="dialog" aria-modal="true" aria-labelledby="pvAvTitle">'
+      + '<div class="pv-avtitle" id="pvAvTitle">اختار أيقونتك</div>'
+      + '<div class="pv-avsub">هتظهر جنب اسمك في المنصة، وتقدر تغيّرها في أي وقت</div>'
+      + '<div class="pv-avgrid" id="pvAvGrid"></div>'
+      + '<div class="pv-avmsg" id="pvAvMsg"></div>'
+      + '<button type="button" class="pv-avskip" id="pvAvSkip">مش دلوقتي</button>'
+      + '</div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
+    document.getElementById('pvAvSkip').onclick = close;
+    return modal;
+  }
+
+  window.pvOpenAvatarPicker = function(){
+    if (!currentStudent) return;
+    build();
+    var grid = document.getElementById('pvAvGrid'), cur = window.pvChosenAvatar();
+    document.getElementById('pvAvMsg').textContent = '';
+    grid.innerHTML = '';
+    AVATARS.forEach(function(a){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pv-avpick' + (a === cur ? ' on' : '');
+      b.textContent = a;
+      b.setAttribute('aria-label', 'أيقونة ' + a);
+      b.onclick = function(){ pick(a); };
+      grid.appendChild(b);
+    });
+    modal.classList.add('open');
+  };
+
+  async function pick(a){
+    if (busy || !currentStudent) return;
+    var av = valid(a);
+    if (!av) return;
+    busy = true;
+    document.getElementById('pvAvMsg').textContent = 'جاري الحفظ...';
+    var code = currentStudent.code, saved = false;
+    if (currentStudent.preview){
+      currentStudent.avatar = av; paint(); busy = false; close(); toast('اتحفظت الأيقونة ✅'); return;
+    }
+    try {
+      await db.collection('students').doc(code).update({ avatar: av });
+      saved = true;
+    } catch(e){ saved = false; }
+    try { localStorage.setItem(lsKey(code), av); } catch(e){}
+    currentStudent.avatar = av;
+    try {
+      if (typeof allStudentsCache !== 'undefined' && allStudentsCache){
+        var st = allStudentsCache.filter(function(x){ return x.code === code; })[0];
+        if (st) st.avatar = av;
+      }
+    } catch(e){}
+    paint();
+    busy = false;
+    close();
+    toast(saved ? 'اتحفظت أيقونتك ✅' : 'اتحفظت على الجهاز ده ✅');
+  }
+
+  function hook(){
+    if (typeof window.showStudentDashboard !== 'function') return setTimeout(hook, 300);
+    var orig = window.showStudentDashboard;
+    if (orig.__pvAvHook) return;
+    window.showStudentDashboard = function(){
+      var r = orig.apply(this, arguments);
+      try {
+        paint();
+        if (currentStudent && !currentStudent.preview && !window.pvChosenAvatar()){
+          setTimeout(function(){ if (currentStudent && !window.pvChosenAvatar()) window.pvOpenAvatarPicker(); }, 800);
+        }
+      } catch(e){}
+      return r;
+    };
+    window.showStudentDashboard.__pvAvHook = true;
+  }
+  hook();
+})();
+</script>
+
 </body>
 </html>
 <script src="lessons.js"></script>
