@@ -6309,7 +6309,7 @@ function renderStudentsTable(students) {
     return `<div class="student-card">
       <div class="student-card-top">
         <div style="display:flex;align-items:flex-start;gap:8px">
-          <input type="checkbox" ${checked} onchange="toggleStudentSelection('${s.code}')" style="width:18px;height:18px;margin-top:10px;flex-shrink:0;accent-color:var(--navy)"><div class="s-av${(typeof pvAvatarOf==='function'&&pvAvatarOf(s))?' s-av-emoji':''}"${(typeof pvAvatarOf==='function'&&pvAvatarOf(s))?' data-chosen="1"':''}>${(typeof pvAvatarOf==='function'&&pvAvatarOf(s))?escHtml(pvAvatarOf(s)):escHtml((s.name||'?').trim().charAt(0))}</div>
+          <input type="checkbox" ${checked} onchange="toggleStudentSelection('${s.code}')" style="width:18px;height:18px;margin-top:10px;flex-shrink:0;accent-color:var(--navy)"><div class="s-av${(typeof pvAvatarOf==='function'&&pvAvatarOf(s))?' s-av-emoji':''}"${(typeof pvAvatarOf==='function'&&pvAvatarOf(s))?' data-chosen="1"':''}>${(typeof pvAvatarOf==='function'&&pvAvatarOf(s))?pvAvatarHtml(pvAvatarOf(s)):escHtml((s.name||'?').trim().charAt(0))}</div>
           <div>
             <div class="student-card-name">${escHtml(s.name || '—')}</div>
             <div class="student-card-meta">${s.grade ? '<span class="sc-grade">'+gradeLabel(s.grade)+'</span>' : ''}<span class="sc-sub">${s.gender==='female'?'أنثى':(s.gender==='male'?'ذكر':'النوع غير محدد')}${s.track ? ' · '+s.track : ''}</span></div>
@@ -11259,11 +11259,24 @@ body{background:#e9ecf1;color:#20263a}
 .pv-avtoast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:#0f1f3d;color:#fff;border-radius:14px;padding:10px 18px;font:700 .8rem 'Cairo',sans-serif;z-index:100060;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
 .pv-avtoast.show{opacity:1;transform:translate(-50%,0)}
 </style>
+<style>.pv-avbox{max-height:88vh;overflow-y:auto}.pv-avimg{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.pv-avpick .pv-avimg{width:46px;height:46px}.s-av-emoji .pv-avimg{width:100%;height:100%}.dash-avatar-emoji .pv-avimg{border-radius:0}</style>
 <script>
 /* ================= أيقونة الطالب: هو اللي يختارها ================= */
 (function(){
   var AVATARS = ['🦁','🐼','🦊','🐨','🐯','🐸','🦉','🐧','🦄','🐬','🌟','🚀'];
-  function valid(v){ return (typeof v === 'string' && AVATARS.indexOf(v) >= 0) ? v : ''; }
+  var CHARS = ['Felix','Aneka','Mia','Leo','Zoe','Max','Luna','Omar','Sara','Adam','Nour','Yara'];
+  function dbUrl(seed){ return 'https://api.dicebear.com/9.x/adventurer/svg?seed=' + encodeURIComponent(seed) + '&backgroundColor=eef4ff,dbe8ff,fff3df,e4f8ee'; }
+  function valid(v){
+    if (typeof v !== 'string') return '';
+    if (AVATARS.indexOf(v) >= 0) return v;
+    if (v.indexOf('db:') === 0 && CHARS.indexOf(v.slice(3)) >= 0) return v;
+    return '';
+  }
+  window.pvAvatarHtml = function(v){
+    if (v && v.indexOf('db:') === 0) return '<img class="pv-avimg" alt="" src="' + dbUrl(v.slice(3)) + '">';
+    return String(v||'').replace(/[<>&"]/g,'');
+  };
+  function setFace(el, a){ if (a && a.indexOf('db:') === 0) el.innerHTML = window.pvAvatarHtml(a); else el.textContent = a; }
   window.pvAvatarOf = function(s){ return s ? valid(s.avatar) : ''; };
   function lsKey(code){ return 'eduStreamAvatar_' + code; }
   window.pvChosenAvatar = function(){
@@ -11276,7 +11289,7 @@ body{background:#e9ecf1;color:#20263a}
     var box = document.getElementById('dashAvatar'), emo = document.getElementById('dashAvatarEmoji');
     if (!box || !emo) return;
     var a = window.pvChosenAvatar();
-    if (a) { box.classList.add('has-emoji'); emo.textContent = a; }
+    if (a) { box.classList.add('has-emoji'); setFace(emo, a); }
     else { box.classList.remove('has-emoji'); emo.textContent = ''; }
   }
   window.pvRenderStudentAvatar = paint;
@@ -11315,12 +11328,12 @@ body{background:#e9ecf1;color:#20263a}
     var grid = document.getElementById('pvAvGrid'), cur = window.pvChosenAvatar();
     document.getElementById('pvAvMsg').textContent = '';
     grid.innerHTML = '';
-    AVATARS.forEach(function(a){
+    CHARS.map(function(c){return 'db:'+c;}).concat(AVATARS).forEach(function(a){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'pv-avpick' + (a === cur ? ' on' : '');
-      b.textContent = a;
-      b.setAttribute('aria-label', 'أيقونة ' + a);
+      setFace(b, a);
+      b.setAttribute('aria-label', 'أيقونة');
       b.onclick = function(){ pick(a); };
       grid.appendChild(b);
     });
