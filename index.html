@@ -6266,6 +6266,7 @@ async function loadDashboardStats() {
     lsDashTotals = { total, finished };
     lsEssayBadge(essaysPending);
     lsTeacherAlerts(total, finished, essaysPending);
+    try{pvLoadRegRequests()}catch(e){}
   } catch(e) { console.error('Stats error:', e); }
 }
 
@@ -11121,9 +11122,10 @@ async function pvSubmitRegistration(){
   if(!/^01[0-9]{9}$/.test(phone))return show('اكتب رقم الواتساب — 11 رقم يبدأ بـ 01 (الأستاذ هيبعتلك عليه كود الدخول)');
   const btn=el('pvRegBtn');btn.disabled=true;btn.querySelector('span').textContent='جاري الإرسال...';
   try{
-    await db.collection('registrationRequests').add({name:name,gender:g,grade:grade,track:track,phone:phone,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    await db.collection('registrationRequests').doc(phone).set({name:name,gender:g,grade:grade,track:track,phone:phone,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     el('pvRegFormBody').style.display='none';el('pvRegDone').style.display='block';
   }catch(e){
+    if(e&&e.code==='permission-denied'){show('طلبك مسجل قبل كده');btn.disabled=false;btn.querySelector('span').textContent='إرسال طلب التسجيل';return}
     show('حصلت مشكلة في الإرسال — جرب تاني، ولو المشكلة استمرت كلم الأستاذ رؤوف');
     btn.disabled=false;btn.querySelector('span').textContent='إرسال طلب التسجيل';
   }
@@ -11134,7 +11136,7 @@ async function pvLoadRegRequests(){
   const panel=document.getElementById('pvRegPanel'),list=document.getElementById('pvRegList');
   if(!panel||!list)return;
   try{
-    const snap=await db.collection('registrationRequests').where('status','==','pending').get();
+    const snap=await db.collection('registrationRequests').where('status','==','pending').limit(50).get();
     const rows=snap.docs.map(function(d){return Object.assign({id:d.id},d.data())});
     rows.sort(function(a,b){return ((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)});
     panel.style.display=rows.length?'block':'none';
@@ -11145,12 +11147,18 @@ async function pvLoadRegRequests(){
         +(r.phone?'<br>واتساب: <span dir="ltr">'+pvEsc(r.phone)+'</span>':'')
         +(pvRegWhen(r.createdAt)?'<br>'+pvRegWhen(r.createdAt):'')+'</div>'
         +'<div class="pv-reg-actions">'
-        +'<button class="tbtn gold" style="flex:1;font-size:.78rem" onclick="pvApproveReg(\''+r.id+'\')">قبول وإنشاء كود الدخول</button>'
-        +'<button class="tbtn" style="font-size:.78rem;background:#f1f5fb;color:#5b6b8c" onclick="pvRejectReg(\''+r.id+'\')">رفض</button>'
+        +'<button class="tbtn gold" style="flex:1;font-size:.78rem" data-act="approve" data-id="'+pvEsc(r.id)+'">قبول وإنشاء كود الدخول</button>'
+        +'<button class="tbtn" style="font-size:.78rem;background:#f1f5fb;color:#5b6b8c" data-act="reject" data-id="'+pvEsc(r.id)+'">رفض</button>'
         +'</div></div>';
     }).join('');
   }catch(e){panel.style.display='none'}
 }
+document.addEventListener('click',function(ev){
+  const b=ev.target&&ev.target.closest?ev.target.closest('#pvRegList button[data-act]'):null;
+  if(!b)return;
+  const id=b.getAttribute('data-id');
+  if(b.getAttribute('data-act')==='approve')pvApproveReg(id);else pvRejectReg(id);
+});
 async function pvApproveReg(id){
   try{
     const ref=db.collection('registrationRequests').doc(id);
