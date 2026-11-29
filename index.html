@@ -4401,6 +4401,7 @@ function edSubmissionId(examId, code){
       <div id="studentPerformanceSummary" style="display:none"></div>
       <div id="performanceTrendBox" style="display:none"></div>
       <div id="weakPointsBox" style="display:none"></div>
+      <div id="mistakesNotebookBox" style="display:none"></div>
       <div id="certificatesGalleryBox" style="display:none"></div>
       </div>
       <div class="spane" id="spane-lessons">
@@ -5639,6 +5640,7 @@ function switchTeacherTab(tab) {
 function switchStudentTab(t) {
   document.querySelectorAll('.spane').forEach(p => p.classList.toggle('active', p.id === 'spane-' + t));
   document.querySelectorAll('.snav button').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+  if (t === 'level' && window.mnRender) mnRender();
   window.scrollTo(0, 0);
 }
 document.addEventListener('DOMContentLoaded', () => {
@@ -9947,6 +9949,7 @@ async function finishExamCore() {
   RESULT_TS = Date.now();
   RESULT_PARTS = null;
   TOTAL_QUESTIONS = graded.mcqCount || 0;
+  try { const mnAdded = mnRecord(); if (mnAdded) setTimeout(function () { showTimeAlert('📓 اتسجّل ' + mnAdded + ' سؤال في دفتر أخطائك (تبويب مستواك)', 'warning'); }, 1500); } catch (e) {}
 
   // Show results
   showResults(score, pct, timeTaken, sectionScores, null, hasEssay);
@@ -10508,6 +10511,69 @@ function exitStudentPreview(){
 .ex-edit textarea,.ex-edit .tinput{width:100%}
 @media (max-width:360px){.ai-form{grid-template-columns:1fr}}
 </style>
+<style>
+/* ===== دفتر أخطائي ===== */
+.mn-box{background:var(--white);border:1px solid var(--bdr);border-radius:16px;padding:14px;margin:14px 0}
+.mn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-weight:900;color:var(--navy);font-size:.95rem}
+.mn-count{background:var(--gold);color:var(--navy);border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:900}
+.mn-note{font-size:.7rem;color:var(--muted);margin:8px 0}
+.mn-item{border:1px solid var(--bdr);border-right:4px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--cream)}
+.mn-exam{font-size:.65rem;color:var(--muted);margin-bottom:4px}
+.mn-q{font-weight:800;font-size:.85rem;line-height:1.7;color:var(--text);margin-bottom:8px}
+.mn-opt{display:block;width:100%;text-align:right;font:inherit;font-size:.82rem;padding:8px 10px;margin-bottom:6px;border:1.5px solid var(--bdr);border-radius:10px;background:var(--white);color:var(--text);cursor:pointer}
+.mn-opt.ok{background:var(--greenl);border-color:var(--green);color:var(--green);font-weight:800}
+.mn-opt.bad{background:var(--redl);border-color:var(--red);color:var(--red)}
+.mn-opt:disabled{cursor:default}
+.mn-exp{font-size:.75rem;line-height:1.7;background:var(--white);border-radius:8px;padding:8px 10px;margin-top:6px;color:var(--text)}
+.mn-done{font:inherit;font-weight:800;font-size:.78rem;margin-top:6px;padding:7px 14px;border-radius:999px;border:0;background:var(--green);color:#fff;cursor:pointer}
+</style>
+<script>
+/* ===== دفتر أخطائي: wrong MCQs are saved on THIS device only, per student (no server, no extra cost) ===== */
+const MN_MAX=200;
+let mnOpen=false;
+function mnKey(){return (typeof currentStudent!=='undefined'&&currentStudent&&currentStudent.code)?'eduStreamMistakes_'+currentStudent.code:null}
+function mnLoad(){try{const k=mnKey();const a=k?JSON.parse(localStorage.getItem(k)||'[]'):[];return Array.isArray(a)?a:[]}catch(e){return[]}}
+function mnSave(a){try{const k=mnKey();if(k)localStorage.setItem(k,JSON.stringify(a.slice(-MN_MAX)))}catch(e){}}
+function mnRecord(){
+  if(!mnKey())return 0;
+  const list=mnLoad();let added=0;
+  questions.forEach(q=>{
+    if(q.type==='essay'||!Array.isArray(q.opts)||typeof q.ans!=='number')return;
+    const id=currentExamId+'|'+q.id, g=currentAnswers[q.id], i=list.findIndex(x=>x.id===id);
+    if(g===q.ans){if(i>=0)list.splice(i,1);return}
+    const item={id:id,exam:currentExamTitle||'',q:q.q,opts:q.opts.slice(),ans:q.ans,exp:q.exp||'',t:Date.now()};
+    if(i>=0)list[i]=item;else{list.push(item);added++}
+  });
+  mnSave(list);return added;
+}
+function mnToggle(){mnOpen=!mnOpen;mnRender()}
+function mnPick(i,o){
+  const list=mnLoad(),it=list[i];if(!it)return;
+  const wrap=document.getElementById('mnItem'+i);if(!wrap||wrap.dataset.done)return;
+  wrap.dataset.done='1';
+  wrap.querySelectorAll('.mn-opt').forEach((b,k)=>{b.disabled=true;if(k===it.ans)b.classList.add('ok');else if(k===o)b.classList.add('bad')});
+  const ok=o===it.ans;
+  const res=wrap.querySelector('.mn-res');
+  res.innerHTML=(ok?'<div style="color:var(--green);font-weight:900;margin-top:6px">صح! 🎉</div><button type="button" class="mn-done" onclick="mnRemove('+i+')">اتقنتها، شيلها من الدفتر</button>':'<div style="color:var(--red);font-weight:900;margin-top:6px">لسه غلط. الصحيح متعلّم بالأخضر، وحاول تاني بعدين.</div>')+(it.exp?'<div class="mn-exp">💡 '+formatInlineText(richText(it.exp))+'</div>':'');
+}
+function mnRemove(i){const list=mnLoad();list.splice(i,1);mnSave(list);mnRender()}
+function mnRender(){
+  const box=document.getElementById('mistakesNotebookBox');if(!box)return;
+  const list=mnLoad();
+  if(!list.length){box.style.display='none';box.innerHTML='';return}
+  const letters=['أ','ب','ج','د'];
+  let h='<div class="mn-box"><div class="mn-head" onclick="mnToggle()"><span>📓 دفتر أخطائي <span class="mn-count">'+list.length+'</span></span><span>'+(mnOpen?'▲':'▼')+'</span></div>';
+  if(mnOpen){
+    h+='<div class="mn-note">الأسئلة اللي غلطت فيها في الامتحانات. جرّب تجاوب تاني، ولما تتقنها شيلها. الدفتر محفوظ على الجهاز ده.</div>';
+    list.slice().reverse().forEach((it,r)=>{
+      const i=list.length-1-r;
+      h+='<div class="mn-item" id="mnItem'+i+'">'+(it.exam?'<div class="mn-exam">'+escHtml(it.exam)+'</div>':'')+'<div class="mn-q">'+formatInlineText(it.q)+'</div>'+
+        it.opts.map((t,k)=>'<button type="button" class="mn-opt" onclick="mnPick('+i+','+k+')">'+letters[k]+'. '+escHtml(t)+'</button>').join('')+'<div class="mn-res"></div></div>';
+    });
+  }
+  h+='</div>';box.innerHTML=h;box.style.display='block';
+}
+</script>
 <script>
 /* ===== Edu Stream AI - teacher assistant (talks only to the Cloudflare Worker; no API key in this file) ===== */
 const EDU_AI_ENDPOINT = 'https://edustream-ai.raoufbrakat.workers.dev';
