@@ -871,130 +871,24 @@ body.exam-mode *:not(.loading-spin):not(.timer-pill.red){animation:none!importan
 window.onbeforeunload=function(e){const s=document.getElementById('examScreen');if(s&&s.classList.contains('active')){e.preventDefault();e.returnValue='ستفقد تقدمك!';return'ستفقد تقدمك!';}};
 document.addEventListener('keydown',function(e){const s=document.getElementById('examScreen');if(s&&s.classList.contains('active')){if(e.key==='F5'||(e.ctrlKey&&(e.key==='r'||e.key==='w'||e.key==='F4'))){e.preventDefault();showModal('exitWarningModal');}}});
 </script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="theme-pastel">
-/* ================= EDU STREAM - PASTEL THEME LAYER (v4 step 1) ================= */
-:root{
-  --navy:#16295c; --navy2:#28488f;
-  --gold:#f59e0b; --gold2:#fbbf24;
-  --cream:#f4f8ff; --cream2:#eaf2ff;
-  --text:#12244a; --muted:#5c6b8a;
-  --green:#0f8a5f; --greenl:#e4f8ee;
-  --red:#c02626; --redl:#fee9e9;
-  --bdr:#e3edfc; --white:#ffffff;
-  --pv-blue:#2f6bff; --pv-ink:#12244a;
-}
-body{
-  background:
-    radial-gradient(760px 420px at 100% -6%, #dfeaff 0%, rgba(223,234,255,0) 62%),
-    radial-gradient(620px 380px at -12% 18%, #e9f0ff 0%, rgba(233,240,255,0) 58%),
-    var(--cream);
-  color:var(--pv-ink);
-}
-h1,h2,h3,.ls-h1,.dash-name,.dash-hello,.dash-section-title,.exam-card-title,.stat-num,.section-hdr,.perf-num,.teacher-topbar-title{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif}
-
-/* ---------- login ---------- */
-#platformScreen{background:#f4f8ff!important}
-.ls-top{background:rgba(255,255,255,.94);border-bottom-color:#e6eefc}
-.ls-logo{border-color:#2f6bff;box-shadow:0 0 0 4px rgba(47,107,255,.12)}
-.ls-brand-txt em{color:#2f6bff}
-.ls-hero{background:
-  radial-gradient(circle at 12% 88%,rgba(47,107,255,.14),transparent 46%),
-  radial-gradient(circle at 88% 10%,rgba(251,191,36,.18),transparent 52%),
-  linear-gradient(180deg,#eaf2ff 0%,#f7fbff 58%,#f4f8ff 100%)}
-.ls-photo{display:none}
-.ls-hero::after{background:linear-gradient(180deg,rgba(247,251,255,0) 0%,rgba(244,248,255,.55) 62%,#f4f8ff 96%)}
-.ls-mark{color:#16295c}
-.ls-mark i{color:#2f6bff}
-.ls-by{color:#4a5f92}
-.ls-h1{color:#16295c}
-.ls-h1 em{color:#2f6bff}
-.ls-sub{color:#5c6b8a}
-.ls-pill{background:rgba(255,255,255,.95);border-color:#dbe8ff;color:#16295c;box-shadow:0 4px 14px rgba(31,71,150,.06)}
-.ls-pill b{color:#2f6bff}
-.ls-cta{background:#2f6bff;box-shadow:0 10px 24px rgba(47,107,255,.32)}
-.ls-card{background:rgba(255,255,255,.96);border-color:#e3edfc;box-shadow:0 24px 60px rgba(31,71,150,.14)}
-.ls-field{border-color:#dbe6f8}
-.ls-field:focus-within{border-color:#2f6bff;box-shadow:0 0 0 4px rgba(47,107,255,.12)}
-.ls-paste{background:#f2f7ff;border-inline-start-color:#e3edfc}
-.ls-go{background:linear-gradient(135deg,#4f8bff,#2f6bff 55%,#1d54e0);color:#fff;box-shadow:0 10px 24px rgba(47,107,255,.30)}
-.ls-tag{background:#2f6bff}
-
-/* ---------- student dashboard ---------- */
-#studentDashboard{background:#f4f8ff!important}
-#studentDashboard .dash-header{background:linear-gradient(180deg,#eaf2ff,#e0ecff);border-bottom:1px solid #dbe8ff;box-shadow:0 12px 30px rgba(31,71,150,.08)}
-#studentDashboard .dash-meta{background:#2f6bff}
-#studentDashboard .dash-avatar{border-color:#2f6bff;box-shadow:0 0 0 5px rgba(47,107,255,.14)}
-#studentDashboard .perf-stat{border-color:#e3edfc;box-shadow:0 6px 16px rgba(31,71,150,.06)}
-#studentDashboard .perf-stat.gold{background:#eef4ff;border-color:#cfe0ff}
-#studentDashboard .dash-section-title{color:#3a4b73;font-size:.9rem}
-#studentDashboard .dash-out{background:#eef4ff!important;color:#16295c!important;border:1px solid #d7e5ff!important;border-radius:12px;padding:6px 10px!important;font-weight:700}
-.snav{background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -1px 0 #e6eefc,0 -14px 34px rgba(31,71,150,.10)}
-.snav button{color:#7385a6}
-.snav button.active{background:#e8f1ff;color:#2f6bff}
-.snav button.active svg,.snav button:not(.active) svg{stroke:currentColor}
-
-/* ---------- teacher ---------- */
-#teacherDashboard{background:#f4f8ff}
-#teacherDashboard .teacher-topbar{background:#fff;border-bottom:1px solid #e6eefc;box-shadow:0 6px 20px rgba(31,71,150,.07)}
-#teacherDashboard .panel,#teacherDashboard .stat-card,#teacherDashboard .student-card{background:#fff;border-color:#e6eefc;box-shadow:0 10px 28px rgba(31,71,150,.07);border-radius:18px}
-
-/* ---------- step 2: cards ---------- */
-#examsList .exam-card{background:#fff;border:1px solid #e3edfc;border-radius:22px;box-shadow:0 10px 26px rgba(31,71,150,.07)}
-#examsList .exam-card:nth-child(3n+1){background:#eff5ff;border-color:#dbe8ff}
-#examsList .exam-card:nth-child(3n+2){background:#fff6e8;border-color:#fbe6c4}
-#examsList .exam-card:nth-child(3n){background:#eafaf1;border-color:#cdeedd}
-#examsList .exam-card.next{background:#eef4ff;border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.16),0 12px 28px rgba(31,71,150,.10)}
-#examsList .exam-card.next .exam-card-title::before{color:#2f6bff}
-#examsList .exam-chip{background:#fff;border:1px solid #dfe9fb;color:#2f4b7c;font-weight:800}
-#examsList .exam-card-title{color:#12244a}
-.ec-badge{background:#fff;color:#2f6bff;border-color:#cfe0ff}
-.ec-badge.ok{background:#e8f7ef;color:#1a7a4a;border-color:#a7e3c2}
-.ec-badge.off{background:#f4f6fa;color:#7a869a;border-color:#e2e8f2}
-.ec-cta{background:linear-gradient(135deg,#4f8bff,#2f6bff 55%,#1d54e0);color:#fff;box-shadow:0 8px 20px rgba(47,107,255,.28)}
-.ec-cta.alt{background:#16295c;color:#fff}
-.ec-skel{background:#fff;border-color:#e3edfc}
-.ec-skel i{background:linear-gradient(90deg,#eef3fc 25%,#f8fbff 50%,#eef3fc 75%);background-size:200% 100%}
-#studentPerformanceSummary.perf-summary{border-color:#e3edfc;box-shadow:0 8px 22px rgba(31,71,150,.06)}
-#studentAnnouncementsBox>div{background:#eef4ff!important;border-right:4px solid #2f6bff!important;color:#12244a!important;border-radius:14px!important}
-.qdetail-toggle{background:#fff;border:1px solid #e3edfc;border-radius:16px;box-shadow:0 8px 22px rgba(31,71,150,.06)}
-
-/* ---------- step 3: hero + 3D art ---------- */
-.pv-hero{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#e6f0ff 0%,#f7fbff 58%,#e9f5ff 100%);border:1px solid #d7e5ff;border-radius:26px;padding:14px 16px;margin:0 0 16px;box-shadow:0 12px 28px rgba(31,71,150,.09);position:relative;overflow:hidden}
-.pv-hero::before{content:'';position:absolute;right:-46px;bottom:-64px;width:180px;height:180px;border-radius:50%;background:rgba(47,107,255,.07)}
-.pv-hero::after{content:'';position:absolute;left:-30px;top:-50px;width:120px;height:120px;border-radius:50%;background:rgba(251,191,36,.10)}
-.pv-hero-copy{flex:1;position:relative;z-index:1}
-.pv-hero-title{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-size:1.14rem;font-weight:800;color:#12244a;line-height:1.5}
-.pv-hero-title em{font-style:normal;color:#f59e0b}
-.pv-hero-sub{font-size:.76rem;color:#5c6b8a;font-weight:700;margin-top:4px;line-height:1.6}
-.pv-hero-art{width:112px;height:104px;object-fit:contain;flex:none;position:relative;z-index:1;filter:drop-shadow(0 10px 16px rgba(31,71,150,.18))}
-.pv-login-art{width:118px;height:106px;object-fit:contain;margin-bottom:2px;filter:drop-shadow(0 14px 22px rgba(31,71,150,.18))}
-
-/* ---------- step 4: avatars ---------- */
-.pv-avatar{width:44px;height:44px;border-radius:50%;flex:none;background:#eef4ff;border:2px solid #dbe8ff;object-fit:cover;box-shadow:0 4px 10px rgba(31,71,150,.10)}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="theme-pastel">/* restored classic look: navy / gold / cream (pastel + soft-light theme layers removed; features kept) */
+.pv-avatar{width:44px;height:44px;border-radius:50%;flex:none;background:#faf7f0;border:2px solid #ddd5c0;object-fit:cover;box-shadow:0 4px 10px rgba(15,31,61,.10)}
 #teacherDashboard .student-card-top{align-items:center}
-
 #teacherDashboard .student-card .pv-avatar{width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important;display:block}
-
-/* splash + small polish */
-#lsSplash{background:radial-gradient(circle at 50% 35%,#f9fcff,#e9f2ff 68%,#dbe9ff)}
-.ls-st{color:#12244a}
-.ls-sl{border-color:#2f6bff;box-shadow:0 0 0 10px rgba(47,107,255,.16)}
-
-
-
+.pv-hero,.pv-login-art{display:none!important}
 /* ================= PV STUDENT SELF-REGISTRATION ================= */
-.pv-reg-input{width:100%;padding:11px 14px;border:1.5px solid #dbe4f8;border-radius:12px;font:inherit;font-size:.88rem;background:#fff;direction:rtl;color:#0f1f3d;box-sizing:border-box}
-.pv-reg-input:focus{outline:none;border-color:#8faef0;box-shadow:0 0 0 3px rgba(143,174,240,.18)}
-.pv-reg-lbl{display:block;font-size:.74rem;font-weight:700;color:#3d4a66;margin:10px 0 5px;text-align:right}
+.pv-reg-input{width:100%;padding:11px 14px;border:1.5px solid #ddd5c0;border-radius:12px;font:inherit;font-size:.88rem;background:#fff;direction:rtl;color:#0f1f3d;box-sizing:border-box}
+.pv-reg-input:focus{outline:none;border-color:#c9a84c;box-shadow:0 0 0 3px rgba(201,168,76,.22)}
+.pv-reg-lbl{display:block;font-size:.74rem;font-weight:700;color:#5a6170;margin:10px 0 5px;text-align:right}
 .pv-reg-gender{display:flex;gap:8px}
-.pv-reg-gender label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1.5px solid #dbe4f8;border-radius:12px;font-size:.85rem;cursor:pointer;background:#fff;color:#3d4a66}
-.pv-reg-gender input{accent-color:#3b5bdb}
-.pv-reg-gender label:has(input:checked){border-color:#3b5bdb;background:#eef2ff;color:#1e3a8a;font-weight:700}
-.pv-reg-note{font-size:.72rem;color:#5b6b8c;line-height:1.8;text-align:center;margin-top:10px}
-#pvRegCount{background:#eef2ff;color:#3b5bdb;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:800}
-.pv-reg-item{border:1.5px solid #dbe4f8;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fbfcff}
+.pv-reg-gender label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1.5px solid #ddd5c0;border-radius:12px;font-size:.85rem;cursor:pointer;background:#fff;color:#5a6170}
+.pv-reg-gender input{accent-color:#0f1f3d}
+.pv-reg-gender label:has(input:checked){border-color:#0f1f3d;background:#faf7f0;color:#0f1f3d;font-weight:700}
+.pv-reg-note{font-size:.72rem;color:#5a6170;line-height:1.8;text-align:center;margin-top:10px}
+#pvRegCount{background:#faf7f0;color:#0f1f3d;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:800}
+.pv-reg-item{border:1.5px solid #ddd5c0;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
 .pv-reg-item b{color:#0f1f3d;font-size:.92rem}
-.pv-reg-meta{font-size:.74rem;color:#5b6b8c;line-height:1.9;margin-top:2px}
+.pv-reg-meta{font-size:.74rem;color:#5a6170;line-height:1.9;margin-top:2px}
 .pv-reg-actions{display:flex;gap:8px;margin-top:9px}
 </style>
 </head>
@@ -3703,22 +3597,22 @@ function lsDrawCert(d,logo,bg){
     };
     // ---- background: an optional template image (bg), otherwise a plain gold frame
     if(bg){x.drawImage(bg,0,0,W,H)}
-    else{x.fillStyle='#f4f8ff';x.fillRect(0,0,W,H);x.strokeStyle='#8faef0';x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);x.lineWidth=2;x.strokeRect(56,56,W-112,H-112)}
+    else{x.fillStyle='#faf6ec';x.fillRect(0,0,W,H);x.strokeStyle='#c9a84c';x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);x.lineWidth=2;x.strokeRect(56,56,W-112,H-112)}
     // ---- header: logo, teacher name, platform
     const LR=74,LY=176;
     if(logo){x.save();x.beginPath();x.arc(C,LY,LR,0,Math.PI*2);x.closePath();x.clip();x.drawImage(logo,C-LR,LY-LR,LR*2,LR*2);x.restore()}
     T('الأستاذ رؤوف بركات',C,LY+LR+78,FT('900',60,'Tajawal'),'#0f1f3d');
     const sy=LY+LR+126;
-    T('معلم اللغة العربية',C,sy,FT('700',30),'#3b5bdb');
+    T('معلم اللغة العربية',C,sy,FT('700',30),'#8a6414');
     const dvy=sy+52;
-    x.strokeStyle='rgba(143,174,240,.75)';x.lineWidth=3;x.beginPath();x.moveTo(170,dvy);x.lineTo(450,dvy);x.moveTo(630,dvy);x.lineTo(910,dvy);x.stroke();
-    x.fillStyle='#8faef0';dia(C-34,dvy,7);dia(C,dvy,10);dia(C+34,dvy,7);
+    x.strokeStyle='rgba(201,168,76,.75)';x.lineWidth=3;x.beginPath();x.moveTo(170,dvy);x.lineTo(450,dvy);x.moveTo(630,dvy);x.lineTo(910,dvy);x.stroke();
+    x.fillStyle='#c9a84c';dia(C-34,dvy,7);dia(C,dvy,10);dia(C+34,dvy,7);
     // ---- title: "شهادة تقدير" from 50%, "بطاقة نتيجة" below
     let tf=104;x.font=FT('900',tf,'Tajawal');
     while(x.measureText(d.title).width>860&&tf>60){tf-=4;x.font=FT('900',tf,'Tajawal')}
     const tw=x.measureText(d.title).width,tg=x.createLinearGradient(C-tw/2,0,C+tw/2,0);
     if(d.card){tg.addColorStop(0,'#0f1f3d');tg.addColorStop(.5,'#2c4476');tg.addColorStop(1,'#0f1f3d')}
-    else{tg.addColorStop(0,'#3b5bdb');tg.addColorStop(.5,'#8faef0');tg.addColorStop(1,'#3b5bdb')}
+    else{tg.addColorStop(0,'#8a6414');tg.addColorStop(.5,'#c9a84c');tg.addColorStop(1,'#8a6414')}
     T(d.title,C,dvy+118,FT('900',tf,'Tajawal'),tg);
     // ---- exam title pill: shrinks first, wraps to 2 lines, ellipsis only as a last resort
     let sf=38,sl=[];
@@ -3754,15 +3648,15 @@ function lsDrawCert(d,logo,bg){
     T(d.score,C,L.score,FT('900',140,'Tajawal'),'#0f1f3d','ltr');
     if(d.parts){const p=d.parts;T('اختيار من متعدد '+num(p.mS)+' من '+num(p.mT)+'   •   مقالي '+num(p.eS)+' من '+num(p.eT),C,L.parts,FT('700',32),'#6b7280','rtl')}
     const bw=240,gap=20,bx=C-(bw*3+gap*2)/2;
-    [[d.ok,'صحيح','#059669'],[d.bad,'خطأ','#b91c1c'],[d.min,'دقيقة','#8faef0']].forEach((b,i)=>{
+    [[d.ok,'صحيح','#059669'],[d.bad,'خطأ','#b91c1c'],[d.min,'دقيقة','#c9a84c']].forEach((b,i)=>{
       const px=bx+i*(bw+gap);
-      x.fillStyle='#fff';rr(px,L.stats,bw,106,24);x.fill();x.strokeStyle='rgba(143,174,240,.6)';x.lineWidth=2;x.stroke();
+      x.fillStyle='#fff';rr(px,L.stats,bw,106,24);x.fill();x.strokeStyle='rgba(201,168,76,.5)';x.lineWidth=2;x.stroke();
       x.fillStyle=b[2];rr(px+bw/2-34,L.stats+13,68,7,3.5);x.fill();
       T(String(b[0]),px+bw/2,L.stats+66,FT('900',50,'Tajawal'),'#0f1f3d','ltr');T(b[1],px+bw/2,L.stats+97,FT('700',26),'#6b7280');
     });
     // ---- date only, centred (no signature; the bottom corners hold ornaments)
-    x.strokeStyle='rgba(143,174,240,.75)';x.lineWidth=3;x.beginPath();x.moveTo(C-170,1452);x.lineTo(C-26,1452);x.moveTo(C+26,1452);x.lineTo(C+170,1452);x.stroke();
-    x.fillStyle='#8faef0';dia(C,1452,9);
+    x.strokeStyle='rgba(201,168,76,.75)';x.lineWidth=3;x.beginPath();x.moveTo(C-170,1452);x.lineTo(C-26,1452);x.moveTo(C+26,1452);x.lineTo(C+170,1452);x.stroke();
+    x.fillStyle='#c9a84c';dia(C,1452,9);
     T(d.date,C,1508,FT('700',32),'#0f1f3d');
     c.toBlob(b=>b?resolve(b):reject(new Error('blob')),'image/png');
   });
@@ -11221,40 +11115,23 @@ async function pvRejectReg(id){
 }
 </script>
 
-<style id="pv-soft-light">
-/* ===== إضاءة أهدى: تقليل الوهج الأبيض على كل الشاشات ===== */
-:root{--white:#f5f7fa;--cream:#f0ede5;--cream2:#e7e1d3;--bdr:#d7d0bb;--text:#20263a}
-body{background:#e9ecf1;color:#20263a}
-#platformScreen{background:#e8ecf2!important}
-#studentDashboard{background:#e9edf5!important}
-#confirmationScreen{background:#e8ecf2!important}
-#teacherDashboard{background:#e9edf5!important}
-#studentDashboard .dash-header{background:linear-gradient(180deg,#e3ebf7,#d9e5f6)}
-#studentDashboard .dash-avatar{background:#eaf0fa}
-.wcard,.dash-card{background:#f7f8fb}
-.wfooter{background:linear-gradient(to bottom,#f0ede5,#e7e1d3)}
-.finput,.ls-field,.tinput,.tselect{background:#f6f7fa}
-.tab-row{background:#e4dfd1}
-.tab-btn.active,.tseg button.active{background:#f7f8fb}
-.teacher-nav,.snav,.tmore-box,#teacherDashboard .teacher-topbar,#teacherDashboard .panel,#teacherDashboard .stat-card,#teacherDashboard .student-card,#teacherDashboard .tbtn-logout,#examsList .exam-card,#examsList .exam-chip,.eg-card,.dash-empty,#studentDashboard .perf-stat,#studentPerformanceSummary.perf-summary,.dash-out,.ls-helpbtn,.eg-qb,.eg-mode,.sec-review-btn,.nav-mid,.nav-close,.eg-zero,.eg-zero-all,.perf-weak,.ec-retry,.ec-skel,.pv-avbox,.modal .mbox{background-color:#f6f7fa!important}
-.exam-nav-fixed{background:rgba(246,247,250,.97)}
-.dash-avatar-btn{position:relative;border:0;background:none;padding:0;cursor:pointer;flex:none;display:block;-webkit-tap-highlight-color:transparent}
+<style id="pv-soft-light">.dash-avatar-btn{position:relative;border:0;background:none;padding:0;cursor:pointer;flex:none;display:block;-webkit-tap-highlight-color:transparent}
 .dash-avatar{position:relative;display:block}
-.dash-avatar-emoji{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:27px;line-height:1;background:#eaf0fa}
+.dash-avatar-emoji{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:27px;line-height:1;background:#faf7f0}
 .dash-avatar.has-emoji>img{display:none}
 .dash-avatar.has-emoji .dash-avatar-emoji{display:flex}
-.dash-avatar-badge{position:absolute;inset-inline-end:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:#fff;border:1px solid #dbe8ff;display:grid;place-items:center;font-size:11px;color:#2f6bff;box-shadow:0 2px 6px rgba(15,31,61,.18)}
-.s-av-emoji{background:#eaf0fa;font-size:1.2rem;line-height:1}
+.dash-avatar-badge{position:absolute;inset-inline-end:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:#fff;border:1px solid #ddd5c0;display:grid;place-items:center;font-size:11px;color:#0f1f3d;box-shadow:0 2px 6px rgba(15,31,61,.18)}
+.s-av-emoji{background:#faf7f0;font-size:1.2rem;line-height:1}
 .pv-avmodal{position:fixed;inset:0;z-index:100050;background:rgba(15,31,61,.45);display:none;align-items:center;justify-content:center;padding:18px}
 .pv-avmodal.open{display:flex}
-.pv-avbox{background:#f7f8fb;border-radius:24px;padding:20px 18px 12px;width:100%;max-width:360px;box-shadow:0 24px 60px rgba(15,31,61,.35);text-align:center;animation:slideUp .3s ease}
+.pv-avbox{background:#fff;border-radius:24px;padding:20px 18px 12px;width:100%;max-width:360px;box-shadow:0 24px 60px rgba(15,31,61,.35);text-align:center;animation:slideUp .3s ease}
 .pv-avtitle{font-size:1.05rem;font-weight:900;color:var(--navy)}
 .pv-avsub{font-size:.78rem;color:var(--muted);margin:4px 0 14px}
 .pv-avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.pv-avpick{aspect-ratio:1;border-radius:18px;border:2px solid #e1e7f1;background:#fdfdff;font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s,border-color .15s,box-shadow .15s}
+.pv-avpick{aspect-ratio:1;border-radius:18px;border:2px solid #ddd5c0;background:#fff;font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s,border-color .15s,box-shadow .15s}
 .pv-avpick:hover{transform:translateY(-2px)}
-.pv-avpick.on{border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.18);background:#e9f0fe}
-.pv-avmsg{min-height:18px;font-size:.75rem;font-weight:700;color:#2f6bff;margin-top:10px}
+.pv-avpick.on{border-color:#0f1f3d;box-shadow:0 0 0 3px rgba(47,107,255,.18);background:#e9f0fe}
+.pv-avmsg{min-height:18px;font-size:.75rem;font-weight:700;color:#0f1f3d;margin-top:10px}
 .pv-avskip{border:0;background:none;color:var(--muted);font:700 .8rem 'Cairo',sans-serif;padding:8px 10px;cursor:pointer;margin-top:2px}
 .pv-avtoast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:#0f1f3d;color:#fff;border-radius:14px;padding:10px 18px;font:700 .8rem 'Cairo',sans-serif;z-index:100060;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
 .pv-avtoast.show{opacity:1;transform:translate(-50%,0)}
