@@ -6292,7 +6292,7 @@ function showLoginCodeModal(code,name,loginCode){
     sendRow.style.display='';
     welBtn.onclick=()=>sendWelcomeWhatsApp(name, stWa.phone);
     waBtn.onclick=()=>{
-      const msg='كود دخولك السري على منصة العربي ببساطة 🔑\n\n'+loginCode+'\n\nانسخه زي ما هو بالحروف الكبيرة والصغيرة، وما تبعتوش لحد تاني.\n🔗 https://raoufbrakat-creator.github.io/edu-stream/\n\n👨‍🏫 الأستاذ رؤوف بركات';
+      const msg=loginCode;
       window.open('https://wa.me/'+waPhone(stWa.phone)+'?text='+encodeURIComponent(msg),'_blank');
     };
   } else { sendRow.style.display='none'; waBtn.onclick=null; welBtn.onclick=null; }
