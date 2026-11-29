@@ -880,6 +880,8 @@ document.addEventListener('keydown',function(e){const s=document.getElementById(
 .pv-hero,.pv-login-art{display:none!important}
 /* ================= PV STUDENT SELF-REGISTRATION ================= */
 .pv-reg-input{width:100%;padding:11px 14px;border:1.5px solid #ddd5c0;border-radius:12px;font:inherit;font-size:1rem;background:#fff;direction:rtl;color:#0f1f3d;box-sizing:border-box}
+:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible,select:focus-visible{outline:3px solid #c9a84c!important;outline-offset:2px}
 .pv-reg-input:focus{outline:none;border-color:#c9a84c;box-shadow:0 0 0 3px rgba(201,168,76,.22)}
 .pv-reg-lbl{display:block;font-size:.74rem;font-weight:700;color:#5a6170;margin:10px 0 5px;text-align:right}
 .pv-reg-gender{display:flex;gap:8px}
@@ -3245,7 +3247,7 @@ function edMsgHtml(m){m=String(m==null?'':m).replace(/^\s+/,'');var c=m?String.f
         </div>
         <div id="studentBotCheck" style="display:flex;justify-content:center;direction:ltr"></div>
         <button class="ls-go" id="loginBtn" type="button" onclick="studentLogin()"><span class="ls-spin"></span><span id="loginBtnText">دخول المنصة</span><span class="ls-arr"><svg class=ic aria-hidden=true><use href=#i-arrow-left></use></svg></span></button>
-        <button type="button" id="edLegacyToggle" class="ls-link" style="margin-top:10px" onclick="edToggleLegacy()">عندك معرّف وكلمة سر قديمة؟</button>
+        <button type="button" id="edLegacyToggle" class="ls-link" style="margin-top:10px;display:none" hidden onclick="edToggleLegacy()">عندك معرّف وكلمة سر قديمة؟</button>
         <button type="button" id="pvRegToggle" class="ls-link" style="margin-top:4px;font-weight:700" onclick="pvShowReg(true)">طالب جديد؟ سجّل بياناتك هنا</button>
         <div class="ls-opts">
           <label id="lsRemWrap"><input type="checkbox" id="rememberMe"> تذكر دخولي على هذا الجهاز</label>
@@ -3778,7 +3780,7 @@ async function lsOpenCert(code){
   let m=document.getElementById('lsCertModal');
   if(!m){
     m=document.createElement('div');m.id='lsCertModal';m.className='modal';
-    m.innerHTML='<div class="mbox" style="max-width:380px;text-align:right;max-height:94vh;overflow-y:auto"><p class="mtitle" id="lsCertWho" style="text-align:center;color:var(--navy);margin-bottom:8px"></p><div id="lsCertBox" class="lsc-box"><span class="lsc-wait"><svg class=ic aria-hidden=true><use href=#i-hourglass></use></svg> جاري تجهيز الشهادة...</span></div><p id="lsCertKind" class="mmsg" style="font-size:.74rem;text-align:center;margin:8px 0"></p><button type="button" class="tbtn green share-step" id="lsCertShare"><svg class=ic aria-hidden=true><use href=#i-upload></use></svg> مشاركة (واتساب)</button><button type="button" class="tbtn gold share-step" id="lsCertSave"><svg class=ic aria-hidden=true><use href=#i-save></use></svg> حفظ الصورة</button><button type="button" class="tbtn share-step" id="lsCertChat" style="background:#e8f5e9;color:#166534;border:1px solid #86efac"><svg class=ic aria-hidden=true><use href=#i-message-circle></use></svg> فتح شات الطالب</button><p id="lsCertNoPhone" style="display:none;font-size:.7rem;color:#b45309;margin-top:8px"><svg class=ic aria-hidden=true><use href=#i-triangle-alert></use></svg> مفيش رقم موبايل للطالب ده، اختار الجهة بنفسك من المشاركة.</p><div class="mbtns" style="margin-top:10px"><button class="mbtnm gray" style="width:100%" onclick="closeModal(\'lsCertModal\')">إغلاق</button></div></div>';
+    m.innerHTML='<div class="mbox" role="dialog" aria-modal="true" style="max-width:380px;text-align:right;max-height:94vh;overflow-y:auto"><p class="mtitle" id="lsCertWho" style="text-align:center;color:var(--navy);margin-bottom:8px"></p><div id="lsCertBox" class="lsc-box"><span class="lsc-wait"><svg class=ic aria-hidden=true><use href=#i-hourglass></use></svg> جاري تجهيز الشهادة...</span></div><p id="lsCertKind" class="mmsg" style="font-size:.74rem;text-align:center;margin:8px 0"></p><button type="button" class="tbtn green share-step" id="lsCertShare"><svg class=ic aria-hidden=true><use href=#i-upload></use></svg> مشاركة (واتساب)</button><button type="button" class="tbtn gold share-step" id="lsCertSave"><svg class=ic aria-hidden=true><use href=#i-save></use></svg> حفظ الصورة</button><button type="button" class="tbtn share-step" id="lsCertChat" style="background:#e8f5e9;color:#166534;border:1px solid #86efac"><svg class=ic aria-hidden=true><use href=#i-message-circle></use></svg> فتح شات الطالب</button><p id="lsCertNoPhone" style="display:none;font-size:.7rem;color:#b45309;margin-top:8px"><svg class=ic aria-hidden=true><use href=#i-triangle-alert></use></svg> مفيش رقم موبايل للطالب ده، اختار الجهة بنفسك من المشاركة.</p><div class="mbtns" style="margin-top:10px"><button class="mbtnm gray" style="width:100%" onclick="closeModal(\'lsCertModal\')">إغلاق</button></div></div>';
     document.body.appendChild(m);
   }
   document.getElementById('lsCertWho').textContent=r.studentName||r.studentCode||'';
@@ -4200,12 +4202,12 @@ function lsTeacherMode(on){
   $ls('lsRemWrap').style.display=on?'none':'';
   $ls('lsPaste').style.display=on||!(navigator.clipboard&&navigator.clipboard.readText)?'none':'';
   const bot=$ls('studentBotCheck');if(bot)bot.style.display=on||lsLegacy?'none':'flex';
-  const legacy=$ls('edLegacyToggle');if(legacy){legacy.style.display=on?'none':'';legacy.textContent=lsLegacy?'الرجوع لكود الدخول الواحد':'عندك معرّف وكلمة سر قديمة؟';}
+  const legacy=$ls('edLegacyToggle');if(legacy){legacy.style.display='none';legacy.textContent=lsLegacy?'الرجوع لكود الدخول الواحد':'عندك معرّف وكلمة سر قديمة؟';}
   $ls('lsWelcome').style.display='none';$ls('lsForm').style.display='';
   if(!on&&!lsLegacy)edTurnstileReady();
   edResetBot();
 }
-function edToggleLegacy(){lsLegacy=!lsLegacy;lsTeacherMode(false);}
+function edToggleLegacy(){/* old ID+password login closed: no legacy accounts exist */}
 async function edFinishStudentLogin(code){
   let snap=null;
   try{snap=await db.collection('students').doc(code).get()}catch(e){snap=null}
@@ -5319,19 +5321,19 @@ function edSubmissionId(examId, code){
 </div>
 
 <!-- ===== MODALS ===== -->
-<div id="waRegModal" class="modal"><div class="mbox"><div class="micon">📱</div><p class="mtitle">إرسال التقرير على واتساب</p><p class="mmsg" style="color:var(--red);font-weight:700;margin-bottom:6px">أنت لم تسجل رقم واتساب!</p><p class="mmsg" style="margin-bottom:14px">سجّل رقمك دلوقتي وهنبعتلك التقرير كامل على واتساب.</p><input type="tel" id="waRegInput" class="minput" placeholder="01XXXXXXXXX" style="direction:ltr;letter-spacing:1px"><div class="mbtns"><button class="mbtnm gray" onclick="closeModal('waRegModal')">مش محتاج</button><button class="mbtnm green" onclick="saveWaAndSend()">سجّل وابعت 📤</button></div></div></div>
-<div id="waConfirmModal" class="modal"><div class="mbox"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-circle-check></use></svg></div><p class="mtitle">إرسال التقرير</p><p class="mmsg">هنبعت تقريرك على الرقم:<br><strong style="font-size:1rem;color:var(--navy);direction:ltr;display:block;margin-top:4px" id="waConfirmNum"></strong></p><div class="mbtns"><button class="mbtnm gray" onclick="closeModal('waConfirmModal')">لا شكراً</button><button class="mbtnm green" onclick="confirmSendWa()">إرسال <svg class=ic aria-hidden=true><use href=#i-check></use></svg></button></div></div></div>
-<div id="exitWarningModal" class="modal"><div class="mbox"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-triangle-alert></use></svg></div><p class="mtitle" style="color:var(--red);">تحذير!</p><p class="mmsg">إذا خرجت الآن <strong>هيتقفل الامتحان</strong> وهتحتاج كود من الأستاذ رؤوف عشان تكمّله. إجاباتك محفوظة.</p><div class="mbtns"><button class="mbtnm green" onclick="closeModal('exitWarningModal')">أكمل الامتحان</button><button class="mbtnm red" onclick="forceExit()">خروج</button></div></div></div>
-<div id="finalWarningModal" class="modal"><div class="mbox"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-triangle-alert></use></svg></div><p class="mtitle">تأكيد إنهاء الامتحان</p><p class="mmsg">هذا الإجراء لا يمكن التراجع عنه!</p><div class="sgrid"><span class="slbl">الأسئلة المجابة:</span><span class="sval" id="summaryAnswered">0</span><span class="slbl">غير المجابة:</span><span class="sval" style="color:var(--red)" id="summaryUnanswered">0</span><span class="slbl">الوقت المستغرق:</span><span class="sval" id="summaryTimeUsed">0</span><span class="slbl">الوقت المتبقي:</span><span class="sval" style="color:var(--green)" id="summaryTimeLeft">0</span></div><div class="mbtns"><button class="mbtnm gray" onclick="closeModal('finalWarningModal')">العودة</button><button class="mbtnm red" onclick="proceedToFinish()">أنهِ الامتحان</button></div></div></div>
-<div id="lockScreen" class="modal"><div class="mbox"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-lock></use></svg></div><p class="mmsg">اطلب من مستر رؤوف يفتحلك الامتحان</p></div></div>
-<div id="confirmDeleteModal" class="modal"><div class="mbox"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-trash-2></use></svg></div><p class="mtitle" style="color:var(--red)">تأكيد الحذف</p><p class="mmsg">هل أنت متأكد من حذف هذا الطالب نهائيًا؟ هيتحذف معاه حساب دخوله وكل نتائجه وصور إجاباته وسجلات حضوره.<br><strong id="deleteConfirmName" style="color:var(--navy)"></strong></p><div class="mbtns"><button class="mbtnm gray" onclick="closeModal('confirmDeleteModal')">إلغاء</button><button class="mbtnm red" onclick="confirmDeleteStudent()">حذف نهائياً <svg class=ic aria-hidden=true><use href=#i-trash-2></use></svg></button></div></div></div>
-<div id="studentReportModal" class="modal"><div class="mbox" style="max-width:480px;max-height:82vh;overflow-y:auto;text-align:right">
+<div id="waRegModal" class="modal"><div class="mbox" role="dialog" aria-modal="true"><div class="micon">📱</div><p class="mtitle">إرسال التقرير على واتساب</p><p class="mmsg" style="color:var(--red);font-weight:700;margin-bottom:6px">أنت لم تسجل رقم واتساب!</p><p class="mmsg" style="margin-bottom:14px">سجّل رقمك دلوقتي وهنبعتلك التقرير كامل على واتساب.</p><input type="tel" id="waRegInput" class="minput" placeholder="01XXXXXXXXX" style="direction:ltr;letter-spacing:1px"><div class="mbtns"><button class="mbtnm gray" onclick="closeModal('waRegModal')">مش محتاج</button><button class="mbtnm green" onclick="saveWaAndSend()">سجّل وابعت 📤</button></div></div></div>
+<div id="waConfirmModal" class="modal"><div class="mbox" role="dialog" aria-modal="true"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-circle-check></use></svg></div><p class="mtitle">إرسال التقرير</p><p class="mmsg">هنبعت تقريرك على الرقم:<br><strong style="font-size:1rem;color:var(--navy);direction:ltr;display:block;margin-top:4px" id="waConfirmNum"></strong></p><div class="mbtns"><button class="mbtnm gray" onclick="closeModal('waConfirmModal')">لا شكراً</button><button class="mbtnm green" onclick="confirmSendWa()">إرسال <svg class=ic aria-hidden=true><use href=#i-check></use></svg></button></div></div></div>
+<div id="exitWarningModal" class="modal"><div class="mbox" role="dialog" aria-modal="true"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-triangle-alert></use></svg></div><p class="mtitle" style="color:var(--red);">تحذير!</p><p class="mmsg">إذا خرجت الآن <strong>هيتقفل الامتحان</strong> وهتحتاج كود من الأستاذ رؤوف عشان تكمّله. إجاباتك محفوظة.</p><div class="mbtns"><button class="mbtnm green" onclick="closeModal('exitWarningModal')">أكمل الامتحان</button><button class="mbtnm red" onclick="forceExit()">خروج</button></div></div></div>
+<div id="finalWarningModal" class="modal"><div class="mbox" role="dialog" aria-modal="true"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-triangle-alert></use></svg></div><p class="mtitle">تأكيد إنهاء الامتحان</p><p class="mmsg">هذا الإجراء لا يمكن التراجع عنه!</p><div class="sgrid"><span class="slbl">الأسئلة المجابة:</span><span class="sval" id="summaryAnswered">0</span><span class="slbl">غير المجابة:</span><span class="sval" style="color:var(--red)" id="summaryUnanswered">0</span><span class="slbl">الوقت المستغرق:</span><span class="sval" id="summaryTimeUsed">0</span><span class="slbl">الوقت المتبقي:</span><span class="sval" style="color:var(--green)" id="summaryTimeLeft">0</span></div><div class="mbtns"><button class="mbtnm gray" onclick="closeModal('finalWarningModal')">العودة</button><button class="mbtnm red" onclick="proceedToFinish()">أنهِ الامتحان</button></div></div></div>
+<div id="lockScreen" class="modal"><div class="mbox" role="dialog" aria-modal="true"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-lock></use></svg></div><p class="mmsg">اطلب من مستر رؤوف يفتحلك الامتحان</p></div></div>
+<div id="confirmDeleteModal" class="modal"><div class="mbox" role="dialog" aria-modal="true"><div class="micon"><svg class=ic aria-hidden=true><use href=#i-trash-2></use></svg></div><p class="mtitle" style="color:var(--red)">تأكيد الحذف</p><p class="mmsg">هل أنت متأكد من حذف هذا الطالب نهائيًا؟ هيتحذف معاه حساب دخوله وكل نتائجه وصور إجاباته وسجلات حضوره.<br><strong id="deleteConfirmName" style="color:var(--navy)"></strong></p><div class="mbtns"><button class="mbtnm gray" onclick="closeModal('confirmDeleteModal')">إلغاء</button><button class="mbtnm red" onclick="confirmDeleteStudent()">حذف نهائياً <svg class=ic aria-hidden=true><use href=#i-trash-2></use></svg></button></div></div></div>
+<div id="studentReportModal" class="modal"><div class="mbox" role="dialog" aria-modal="true" style="max-width:480px;max-height:82vh;overflow-y:auto;text-align:right">
   <div class="micon" style="text-align:center"><svg class=ic aria-hidden=true><use href=#i-chart-no-axes-column></use></svg></div>
   <p class="mtitle" style="text-align:center;color:var(--navy)" id="reportStudentName">—</p>
   <div id="reportContent"></div>
   <div class="mbtns"><button class="mbtnm gray" style="width:100%" onclick="closeModal('studentReportModal')">إغلاق</button></div>
 </div></div>
-<div id="examInstructionsModal" class="modal"><div class="mbox" style="max-width:420px;text-align:right">
+<div id="examInstructionsModal" class="modal"><div class="mbox" role="dialog" aria-modal="true" style="max-width:420px;text-align:right">
   <div class="micon" style="text-align:center"><svg class=ic aria-hidden=true><use href=#i-clipboard-list></use></svg></div>
   <p class="mtitle" style="text-align:center;color:var(--navy)" id="instrExamTitle">—</p>
   <div id="instrExamMeta" style="display:flex;justify-content:center;gap:8px;margin-bottom:14px"></div>
@@ -5345,7 +5347,7 @@ function edSubmissionId(examId, code){
   <div class="mbtns"><button class="mbtnm gray" onclick="closeModal('examInstructionsModal')">إلغاء</button><button class="mbtnm green" onclick="confirmStartExam()">ابدأ الامتحان <svg class=ic aria-hidden=true><use href=#i-circle-check></use></svg></button></div>
 </div></div>
 
-<div id="previewExamModal" class="modal"><div class="mbox" style="max-width:480px;max-height:88vh;overflow-y:auto;text-align:right">
+<div id="previewExamModal" class="modal"><div class="mbox" role="dialog" aria-modal="true" style="max-width:480px;max-height:88vh;overflow-y:auto;text-align:right">
   <div class="micon" style="text-align:center">👁️</div>
   <p class="mtitle" style="text-align:center;color:var(--navy)">معاينة — كده هيبان للطالب</p>
   <div id="previewExamMeta" style="text-align:center;margin-bottom:12px;font-size:.78rem;color:var(--muted)"></div>
@@ -5357,7 +5359,7 @@ function edSubmissionId(examId, code){
   <div class="mbtns"><button class="mbtnm gray" style="width:100%" onclick="closeModal('previewExamModal')">إغلاق المعاينة</button></div>
 </div></div>
 
-<div id="questionBankModal" class="modal"><div class="mbox" style="max-width:480px;max-height:88vh;overflow-y:auto;text-align:right">
+<div id="questionBankModal" class="modal"><div class="mbox" role="dialog" aria-modal="true" style="max-width:480px;max-height:88vh;overflow-y:auto;text-align:right">
   <div class="micon" style="text-align:center"><svg class=ic aria-hidden=true><use href=#i-book-open></use></svg></div>
   <p class="mtitle" style="text-align:center;color:var(--navy)">بنك الأسئلة</p>
   <p style="font-size:.7rem;color:var(--muted);text-align:center;margin-bottom:10px">هنا كل الأسئلة اللي حفظتها من امتحانات سابقة — دوس "➕ إضافة" عشان تحطها في الامتحان اللي بتظبطه دلوقتي.</p>
@@ -5372,7 +5374,7 @@ function edSubmissionId(examId, code){
   <div class="mbtns"><button class="mbtnm gray" style="width:100%" onclick="closeModal('questionBankModal')">إغلاق</button></div>
 </div></div>
 
-<div id="bankPickExamModal" class="modal"><div class="mbox" style="max-width:420px;text-align:right">
+<div id="bankPickExamModal" class="modal"><div class="mbox" role="dialog" aria-modal="true" style="max-width:420px;text-align:right">
   <div class="micon" style="text-align:center"><svg class=ic aria-hidden=true><use href=#i-clipboard-list></use></svg></div>
   <p class="mtitle" style="text-align:center;color:var(--navy)">إضافة السؤال لامتحان</p>
   <p style="font-size:.7rem;color:var(--muted);text-align:center;margin-bottom:10px">اختار الامتحان اللي عايز تضيفله السؤال ده — هيتضاف في آخر أسئلته.</p>
@@ -6242,7 +6244,7 @@ function edConfirmLoginCode(question){
     let m=document.getElementById('studentLoginCodeConfirm');
     if(!m){
       m=document.createElement('div');m.id='studentLoginCodeConfirm';m.className='modal';
-      m.innerHTML='<div class="mbox" style="max-width:410px;text-align:center"><div class="micon">🔑</div><p class="mtitle" style="color:var(--navy)">تأكيد كود الدخول</p><p id="rbCodeConfirmText" style="font-size:.86rem;line-height:1.9;color:var(--ink)"></p><div class="mbtns"><button type="button" class="mbtnm navy" id="rbCodeConfirmOk">تأكيد</button><button type="button" class="mbtnm gray" id="rbCodeConfirmCancel">إلغاء</button></div></div>';
+      m.innerHTML='<div class="mbox" role="dialog" aria-modal="true" style="max-width:410px;text-align:center"><div class="micon">🔑</div><p class="mtitle" style="color:var(--navy)">تأكيد كود الدخول</p><p id="rbCodeConfirmText" style="font-size:.86rem;line-height:1.9;color:var(--ink)"></p><div class="mbtns"><button type="button" class="mbtnm navy" id="rbCodeConfirmOk">تأكيد</button><button type="button" class="mbtnm gray" id="rbCodeConfirmCancel">إلغاء</button></div></div>';
       document.body.appendChild(m);
     }
     document.getElementById('rbCodeConfirmText').textContent=question;
@@ -6274,7 +6276,7 @@ function showLoginCodeModal(code,name,loginCode){
   let m=document.getElementById('studentLoginCodeModal');
   if(!m){
     m=document.createElement('div');m.id='studentLoginCodeModal';m.className='modal';
-    m.innerHTML='<div class="mbox" style="max-width:390px;text-align:center"><div class="micon">🔑</div><p class="mtitle" style="color:var(--navy)">كود دخول الطالب</p><p id="rbCodeWho" style="font-size:.8rem;color:var(--muted)"></p><div id="rbCodeValue" style="font-size:1.65rem;font-weight:800;letter-spacing:1.5px;background:var(--cream2);border:1px dashed var(--bdr);border-radius:12px;padding:14px;margin:10px 0;direction:ltr;user-select:all"></div><p style="font-size:.77rem;line-height:1.8;color:#92400e">بيظهر مرة واحدة بس. رسالة الترحيب وكود الدخول بيتبعتوا في رسالتين منفصلتين، بالحروف الكبيرة والصغيرة زي ما هي. أي حد معاه الكود يقدر يدخل بحسابه.</p><div class="mbtns"><button class="mbtnm navy" id="rbCodeCopy">نسخ كود الدخول</button><button class="mbtnm gray" id="rbCodeClose">إغلاق</button></div><div id="rbCodeSendRow" style="display:none;margin-top:10px"><button class="mbtnm" type="button" id="rbCodeWelcome" style="width:100%;background:#e8f7ef;color:#128c4a;border:1px solid #b9e6cf;margin-bottom:8px">ابعت رسالة الترحيب واتساب</button><button class="mbtnm green" type="button" id="rbCodeWa" style="width:100%">ابعت كود الدخول واتساب (رسالة لوحده)</button></div></div>';
+    m.innerHTML='<div class="mbox" role="dialog" aria-modal="true" style="max-width:390px;text-align:center"><div class="micon">🔑</div><p class="mtitle" style="color:var(--navy)">كود دخول الطالب</p><p id="rbCodeWho" style="font-size:.8rem;color:var(--muted)"></p><div id="rbCodeValue" style="font-size:1.65rem;font-weight:800;letter-spacing:1.5px;background:var(--cream2);border:1px dashed var(--bdr);border-radius:12px;padding:14px;margin:10px 0;direction:ltr;user-select:all"></div><p style="font-size:.77rem;line-height:1.8;color:#92400e">بيظهر مرة واحدة بس. رسالة الترحيب وكود الدخول بيتبعتوا في رسالتين منفصلتين، بالحروف الكبيرة والصغيرة زي ما هي. أي حد معاه الكود يقدر يدخل بحسابه.</p><div class="mbtns"><button class="mbtnm navy" id="rbCodeCopy">نسخ كود الدخول</button><button class="mbtnm gray" id="rbCodeClose">إغلاق</button></div><div id="rbCodeSendRow" style="display:none;margin-top:10px"><button class="mbtnm" type="button" id="rbCodeWelcome" style="width:100%;background:#e8f7ef;color:#128c4a;border:1px solid #b9e6cf;margin-bottom:8px">ابعت رسالة الترحيب واتساب</button><button class="mbtnm green" type="button" id="rbCodeWa" style="width:100%">ابعت كود الدخول واتساب (رسالة لوحده)</button></div></div>';
     document.body.appendChild(m);
   }
   document.getElementById('rbCodeWho').textContent=name+' · معرّف الطالب: '+code;
@@ -11158,7 +11160,7 @@ function pvShowAcceptModal(name,phone){
   var m=document.getElementById('pvAcceptModal');
   if(!m){
     m=document.createElement('div');m.id='pvAcceptModal';m.className='modal';
-    m.innerHTML='<div class="mbox" style="max-width:390px;text-align:center"><div class="micon">✅</div><p class="mtitle" style="color:var(--navy)">تم قبول الطلب</p><p id="pvAccWho" style="font-size:.84rem;color:var(--muted)"></p><p style="font-size:.78rem;color:#5b6b8c;line-height:1.8;margin-top:6px">رسالة الترحيب جاهزة — هتفتح واتساب عندك وانت اللي تضغط إرسال:</p><div id="pvAccMsg" style="font-size:.8rem;background:var(--cream2,#f8fafc);border:1px dashed var(--bdr,#dbe4f8);border-radius:12px;padding:12px;margin:10px 0;text-align:right;line-height:1.9;white-space:pre-line"></div><div class="mbtns"><a id="pvAccWa" class="mbtnm" target="_blank" rel="noopener" style="background:#25d366;color:#fff;text-decoration:none">فتح واتساب</a><button class="mbtnm gray" id="pvAccClose">إغلاق</button></div></div>';
+    m.innerHTML='<div class="mbox" role="dialog" aria-modal="true" style="max-width:390px;text-align:center"><div class="micon">✅</div><p class="mtitle" style="color:var(--navy)">تم قبول الطلب</p><p id="pvAccWho" style="font-size:.84rem;color:var(--muted)"></p><p style="font-size:.78rem;color:#5b6b8c;line-height:1.8;margin-top:6px">رسالة الترحيب جاهزة — هتفتح واتساب عندك وانت اللي تضغط إرسال:</p><div id="pvAccMsg" style="font-size:.8rem;background:var(--cream2,#f8fafc);border:1px dashed var(--bdr,#dbe4f8);border-radius:12px;padding:12px;margin:10px 0;text-align:right;line-height:1.9;white-space:pre-line"></div><div class="mbtns"><a id="pvAccWa" class="mbtnm" target="_blank" rel="noopener" style="background:#25d366;color:#fff;text-decoration:none">فتح واتساب</a><button class="mbtnm gray" id="pvAccClose">إغلاق</button></div></div>';
     document.body.appendChild(m);
     m.querySelector('#pvAccClose').onclick=function(){closeModal('pvAcceptModal')};
     m.onclick=function(e){if(e.target===m)closeModal('pvAcceptModal')};
